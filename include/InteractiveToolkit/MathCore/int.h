@@ -93,6 +93,13 @@ namespace MathCore
             return (a + b - 1) / b;
         }
 
+        // special case of div_ceil, when b is a power of two
+        // equivalent to div_ceil(a, pow2) * pow2, where pow2 is a power of two
+        static inline constexpr _type div_ceil_times_pow(_type a, _type pow2)
+        {
+            return (a + (pow2 - 1)) & ~(_type)(pow2 - 1);
+        }
+
         template <class _Type = _type,
                   typename std::enable_if<
                       std::is_same<_Type, uint32_t>::value, bool>::type = true>
@@ -160,12 +167,11 @@ namespace MathCore
             return (_type)OP<uint64_t>::next_pow((uint64_t)x);
         }
 
-        static ITK_INLINE bool is_power_of_two(const _type &v) noexcept
+        static inline constexpr bool is_power_of_two(const _type &v) noexcept
         {
             using type_unsigned = typename IntTypeInfo<_type>::type_unsigned;
-
-            type_unsigned v_unsigned = v;
-            return v_unsigned != 0 && (v_unsigned & (v_unsigned - 1)) == 0;
+            // type_unsigned v_unsigned = v;
+            return v != 0 && ((type_unsigned)v & ((type_unsigned)v - 1)) == 0;
         }
 
         static ITK_INLINE _type greatest_common_divisor(_type a, _type b)

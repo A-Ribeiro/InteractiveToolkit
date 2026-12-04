@@ -769,3 +769,7 @@ namespace ITKCommon
     };
 
 }
+
+
+#define ITK_IS_POWER_OF_TWO(V) ((V & (V - 1)) == 0)
+
